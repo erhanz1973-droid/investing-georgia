@@ -1,4 +1,5 @@
 import { properties } from "@/data/properties";
+import { developers } from "@/data/developers";
 import { siteConfig } from "@/config/site";
 import { getBlogPosts } from "@/lib/blog";
 import type { MetadataRoute } from "next";
@@ -13,6 +14,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
+
+  const developerUrls = developers.flatMap((dev) => [
+    {
+      url: `${baseUrl}/developers/${dev.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    ...dev.projects.map((project) => ({
+      url: `${baseUrl}/developers/${dev.slug}/projects/${project.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+  ]);
 
   const blogUrls = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -82,6 +98,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/developers`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    ...developerUrls,
     ...propertyUrls,
     ...blogUrls,
   ];

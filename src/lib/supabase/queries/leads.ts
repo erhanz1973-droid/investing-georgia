@@ -16,7 +16,10 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRow> {
     phone: input.phone?.trim() || null,
     country: input.country?.trim() || null,
     budget: input.budget ?? null,
-    message: input.message?.trim() || null,
+    message:
+      [input.message?.trim(), input.inquiryContext?.trim()]
+        .filter(Boolean)
+        .join("\n\n") || null,
     property_id: input.propertyId ?? null,
   };
 

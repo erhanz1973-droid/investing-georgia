@@ -6,6 +6,7 @@ const footerLinks = {
   company: [
     { href: "/about", label: "Hakkimizda" },
     { href: "/properties", label: "Projeler" },
+    { href: "/developers", label: "Geliştiriciler" },
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Iletisim" },
   ],

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 const navLinks = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/properties", label: "Projeler" },
+  { href: "/developers", label: "Geliştiriciler" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "Hakkimizda" },
   { href: "/contact", label: "Iletisim" },

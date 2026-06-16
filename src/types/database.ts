@@ -44,6 +44,8 @@ export interface CreateLeadInput {
   budget?: number;
   message?: string;
   propertyId?: string;
+  source?: string;
+  inquiryContext?: string;
 }
 
 export interface CreatePropertyInput {
