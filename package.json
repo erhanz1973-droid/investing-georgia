@@ -4,8 +4,11 @@
   "private": true,
   "description": "InvestingGeorgia — standalone Next.js application",
   "scripts": {
-    "dev": "next dev",
+    "clean": "rm -rf .next",
+    "dev": "next dev --webpack",
+    "dev:fresh": "rm -rf .next && next dev --webpack",
     "build": "next build",
+    "build:fresh": "rm -rf .next && next build",
     "start": "next start",
     "lint": "eslint"
   },

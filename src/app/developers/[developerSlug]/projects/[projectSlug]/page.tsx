@@ -1,10 +1,12 @@
 import { FloorPlanViewer } from "@/components/developers/FloorPlanViewer";
 import { ProjectGallery } from "@/components/developers/ProjectGallery";
 import { ProjectInquiryForm } from "@/components/developers/ProjectInquiryForm";
+import { ProjectVideoPlayer } from "@/components/developers/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils/cn";
 import {
+  cityDisplayName,
   developers,
   getDeveloperBySlug,
   getProjectBySlug,
@@ -12,7 +14,7 @@ import {
   statusLabels,
 } from "@/data/developers";
 import { formatPrice, whatsappUrl } from "@/lib/utils/format";
-import { Check, MapPin, MessageCircle, TrendingUp } from "lucide-react";
+import { Check, Download, ExternalLink, FileText, MapPin, MessageCircle, TrendingUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -79,22 +81,46 @@ export default async function ProjectDetailPage({ params }: Props) {
           >
             {statusLabels[project.status]}
           </span>
-          <Badge variant="gold">{project.city === "batumi" ? "Batum" : "Tiflis"}</Badge>
+          <Badge variant="gold">{cityDisplayName(project.city, project.district)}</Badge>
         </div>
 
         <h1 className="mt-3 font-display text-3xl font-medium text-navy md:text-4xl lg:text-5xl">
           {project.name}
         </h1>
+        {project.shortDescription && (
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
+            {project.shortDescription}
+          </p>
+        )}
         <p className="mt-2 flex items-center gap-2 text-muted">
           <MapPin size={16} />
-          {project.district}, {project.city === "batumi" ? "Batum" : "Tiflis"}, Gurcistan
+          {project.district}, {cityDisplayName(project.city, project.district)}, Gurcistan
         </p>
+        {project.officialUrl && (
+          <a
+            href={project.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-navy"
+          >
+            <ExternalLink size={16} />
+            Resmi proje sitesi
+          </a>
+        )}
 
         <div className="mt-8 grid gap-10 lg:grid-cols-3">
           {/* Main column */}
           <div className="space-y-10 lg:col-span-2">
             {/* Gallery */}
             <ProjectGallery images={project.gallery} name={project.name} />
+
+            {/* Videos */}
+            {project.videos && project.videos.length > 0 && (
+              <section>
+                <h2 className="mb-6 font-display text-2xl text-navy">Video Tanitim</h2>
+                <ProjectVideoPlayer videos={project.videos} />
+              </section>
+            )}
 
             {/* Investment information */}
             <section>
@@ -150,10 +176,32 @@ export default async function ProjectDetailPage({ params }: Props) {
             </section>
 
             {/* Floor plans */}
-            <section>
-              <h2 className="mb-6 font-display text-2xl text-navy">Kat Planlari</h2>
-              <FloorPlanViewer floorPlans={project.floorPlans} />
-            </section>
+            {(project.floorPlans.length > 0 ||
+              (project.floorPlanDownloads && project.floorPlanDownloads.length > 0)) && (
+              <section>
+                <h2 className="mb-6 font-display text-2xl text-navy">Kat Planlari</h2>
+                {project.floorPlans.length > 0 && (
+                  <FloorPlanViewer floorPlans={project.floorPlans} />
+                )}
+                {project.floorPlanDownloads && project.floorPlanDownloads.length > 0 && (
+                  <div className={cn(project.floorPlans.length > 0 && "mt-6", "space-y-3")}>
+                    {project.floorPlanDownloads.map((file) => (
+                      <a
+                        key={file.url}
+                        href={file.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 rounded-sm border border-gray-200 bg-white p-4 transition hover:border-gold/50 hover:bg-cream"
+                      >
+                        <FileText size={20} className="shrink-0 text-gold" />
+                        <span className="text-sm font-medium text-navy">{file.label}</span>
+                        <Download size={16} className="ml-auto shrink-0 text-muted" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* Payment plans */}
             <section>
@@ -195,7 +243,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-navy/40">
                     <p className="rounded-sm bg-white/90 px-4 py-2 text-xs font-semibold text-navy">
-                      {project.district} · {project.city === "batumi" ? "Batum" : "Tiflis"} ·{" "}
+                      {project.district} · {cityDisplayName(project.city, project.district)} ·{" "}
                       {project.coordinates.lat.toFixed(4)},{" "}
                       {project.coordinates.lng.toFixed(4)}
                     </p>
@@ -203,6 +251,28 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
               )}
             </section>
+
+            {/* Brochures */}
+            {project.brochures && project.brochures.length > 0 && (
+              <section>
+                <h2 className="mb-4 font-display text-2xl text-navy">Brosurler</h2>
+                <div className="space-y-3">
+                  {project.brochures.map((file) => (
+                    <a
+                      key={file.url}
+                      href={file.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 rounded-sm border border-gold/30 bg-cream p-4 transition hover:border-gold"
+                    >
+                      <FileText size={20} className="shrink-0 text-gold" />
+                      <span className="text-sm font-medium text-navy">{file.label}</span>
+                      <Download size={16} className="ml-auto shrink-0 text-muted" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Brochure highlights */}
             <section>

@@ -1,4 +1,4 @@
-import { marketingImages } from "@/config/images";
+import { marketingImages } from "@/lib/images";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRight } from "lucide-react";
@@ -6,18 +6,20 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center">
-      <Image
-        src={marketingImages.hero}
-        alt="Luxury apartment with sea view in Batumi, Georgia"
-        fill
-        className="object-cover"
-        priority
-        sizes="100vw"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40" />
+    <section className="relative min-h-screen overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={marketingImages.hero}
+          alt="Alliance Centropolis — Batum sahilinde modern yatirim projesi"
+          fill
+          className="object-cover"
+          priority
+          sizes="100vw"
+        />
+      </div>
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-navy/90 via-navy/70 to-navy/40" />
 
-      <Container className="relative z-10 pt-24">
+      <Container className="relative z-10 flex min-h-screen items-center pt-24">
         <div className="max-w-2xl">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
             Premium Real Estate Investment

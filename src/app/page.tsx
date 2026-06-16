@@ -1,5 +1,5 @@
+import { AllianceProjectsBanner } from "@/components/home/AllianceProjectsBanner";
 import { ContactSection } from "@/components/home/ContactSection";
-import { FeaturedDevelopers } from "@/components/home/FeaturedDevelopers";
 import { FeaturedProperties } from "@/components/home/FeaturedProperties";
 import { Hero } from "@/components/home/Hero";
 import { InternalLinks } from "@/components/home/InternalLinks";
@@ -15,8 +15,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AllianceProjectsBanner />
       <FeaturedProperties properties={featured} />
-      <FeaturedDevelopers />
       <WhyGeorgia />
       <WhyBatumi />
       <WhyTbilisi />

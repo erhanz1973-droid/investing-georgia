@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/layout/Logo";
 import { cn } from "@/lib/utils/cn";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -40,14 +41,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
-        <Link href="/" className="group flex flex-col">
-          <span className="font-display text-xl font-medium tracking-wide text-white lg:text-2xl">
-            Investing<span className="text-gold">Georgia</span>
-          </span>
-          <span className="hidden text-[10px] uppercase tracking-[0.3em] text-white/50 sm:block">
-            Gurcistan Gayrimenkul Yatirimi
-          </span>
-        </Link>
+        <Logo priority />
 
         <nav className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (

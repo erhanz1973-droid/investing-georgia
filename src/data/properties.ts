@@ -1,4 +1,4 @@
-import { propertyImage } from "@/config/images";
+import { propertyImage } from "@/lib/images";
 import type { Property } from "@/types/property";
 
 export const properties: Property[] = [

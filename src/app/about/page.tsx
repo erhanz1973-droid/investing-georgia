@@ -1,4 +1,4 @@
-import { marketingImages } from "@/config/images";
+import { marketingImages } from "@/lib/images";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
 import { Award, Globe, Target, Users } from "lucide-react";

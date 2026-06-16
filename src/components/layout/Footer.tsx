@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { Logo } from "@/components/layout/Logo";
 import { Globe, Mail, MapPin, Phone, Share2 } from "lucide-react";
 import Link from "next/link";
 
@@ -27,9 +28,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
-            <p className="font-display text-2xl font-medium">
-              Investing<span className="text-gold">Georgia</span>
-            </p>
+            <Logo imageClassName="h-14 lg:h-16" />
             <p className="mt-4 text-sm leading-relaxed text-white/60">
               {siteConfig.tagline}. Trusted by international investors from
               Turkey, Israel, Europe, and beyond.

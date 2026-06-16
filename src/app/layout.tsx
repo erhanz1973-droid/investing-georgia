@@ -41,6 +41,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [{ url: "/images/logo.png" }],
+  },
+  icons: {
+    icon: "/images/logo.png",
+    apple: "/images/logo.png",
   },
   verification: {
     google: siteConfig.searchConsoleVerification || undefined,

@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "InvestingGeorgia",
-  tagline: "Gurcistan'da Premium Gayrimenkul Yatirimi",
+  tagline: "Real Estate & Property — Gurcistan Gayrimenkul Yatirimi",
   description:
     "Batum, Tiflis ve Gonio'da daire ve yatirimlik gayrimenkul satin almak isteyen uluslararasi yatirimcilar icin profesyonel danismanlik platformu.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://investinggeorgia.net",
