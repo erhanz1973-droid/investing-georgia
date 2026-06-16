@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "InvestingGeorgia — standalone Next.js application",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "clean": "rm -rf .next",
     "dev": "next dev --webpack",
