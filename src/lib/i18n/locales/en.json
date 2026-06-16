@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Home",
+    "properties": "Properties",
+    "about": "About Us",
+    "contact": "Contact"
+  },
+  "cta": {
+    "exploreProperties": "Explore Properties",
+    "scheduleConsultation": "Schedule Consultation",
+    "viewDetails": "View Details",
+    "contactUs": "Contact Us",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "home": {
+    "heroTitle": "Invest in Georgia's Premier Real Estate",
+    "heroSubtitle": "Premium apartments and investment properties in Batumi and Tbilisi — guided by experts for international investors.",
+    "featuredTitle": "Featured Properties",
+    "featuredSubtitle": "Handpicked investment opportunities with strong returns",
+    "whyGeorgiaTitle": "Why Invest in Georgia",
+    "whyBatumiTitle": "Why Batumi",
+    "whyTbilisiTitle": "Why Tbilisi",
+    "benefitsTitle": "Investment Benefits",
+    "contactTitle": "Start Your Investment Journey"
+  },
+  "properties": {
+    "title": "Investment Properties",
+    "subtitle": "Browse premium apartments and investment opportunities in Georgia",
+    "noResults": "No properties match your filters.",
+    "filters": {
+      "search": "Search properties...",
+      "city": "City",
+      "type": "Property Type",
+      "price": "Price Range",
+      "bedrooms": "Bedrooms",
+      "all": "All"
+    }
+  },
+  "property": {
+    "amenities": "Amenities",
+    "features": "Features",
+    "location": "Location",
+    "investment": "Investment Overview",
+    "roi": "Expected ROI",
+    "yield": "Rental Yield",
+    "pricePerSqm": "Price per m²",
+    "area": "Area",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "floor": "Floor",
+    "yearBuilt": "Year Built",
+    "highlights": "Investment Highlights",
+    "inquire": "Inquire About This Property"
+  },
+  "about": {
+    "title": "About InvestingGeorgia",
+    "subtitle": "Your trusted partner for real estate investment in Georgia"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Speak with our investment advisors",
+    "form": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "message": "Your Message",
+      "submit": "Send Message"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "tagline": "Premium real estate investment advisory in Georgia."
+  }
+}
